@@ -19,7 +19,6 @@ alias tree="eza --tree"
 alias v="nvim"
 
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
-export PATH="/opt/homebrew/opt/python@3.11/libexec/bin:$PATH"
 
 # pnpm
 export PNPM_HOME="$HOME/Library/pnpm"
