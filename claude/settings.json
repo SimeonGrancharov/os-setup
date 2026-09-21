@@ -1,0 +1,29 @@
+{
+  "model": "fable[1m]",
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.sh"
+  },
+  "enabledPlugins": {
+    "tmux-agent-sidebar@hiroppy": true
+  },
+  "extraKnownMarketplaces": {
+    "hiroppy": {
+      "source": {
+        "source": "directory",
+        "path": "~/.tmux/plugins/tmux-agent-sidebar"
+      }
+    }
+  },
+  "effortLevel": "high",
+  "skipWorkflowUsageWarning": true,
+  "theme": "dark",
+  "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Bash(mysql:* DROP*)",
+      "Bash(mysql:* DELETE*)",
+      "Bash(npx:* -y*)"
+    ]
+  }
+}

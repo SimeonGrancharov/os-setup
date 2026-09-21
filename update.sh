@@ -128,6 +128,7 @@ log_section "Claude Code"
 if command -v claude &>/dev/null; then
   log_info "Updating Claude Code..."
   claude update && log_success "Updated Claude Code" || log_skip "Claude Code already up-to-date"
+  claude plugin update tmux-agent-sidebar@hiroppy &>/dev/null && log_success "Updated Claude plugins" || log_skip "Claude plugins already up-to-date"
 else
   log_skip "Claude Code not installed"
 fi

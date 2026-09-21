@@ -167,6 +167,19 @@ else
   log_success "Configured delta with rose-pine theme"
 fi
 
+# Git config (the hook and ignore file themselves are symlinked above)
+log_section "Git config"
+if [ "$(git config --global core.hooksPath)" = "$HOME/.config/git/hooks" ]; then
+  log_skip "Git config already set"
+else
+  log_info "Configuring git..."
+  git config --global core.hooksPath "$HOME/.config/git/hooks"
+  git config --global core.excludesFile "$HOME/.gitignore_global"
+  git config --global pull.rebase true
+  git config --global alias.co checkout
+  log_success "Configured git hooks path, global ignore, pull.rebase and aliases"
+fi
+
 # Claude Code
 log_section "Claude Code"
 if command -v claude &>/dev/null; then
@@ -175,6 +188,25 @@ else
   log_info "Installing Claude Code..."
   curl -fsSL https://claude.ai/install.sh | sh
   log_success "Installed Claude Code"
+fi
+
+# Claude Code writes to settings.json itself (auto mode, onboarding), so seed it
+# once instead of symlinking it
+if [ -e "$HOME/.claude/settings.json" ]; then
+  log_skip "~/.claude/settings.json already exists"
+else
+  mkdir -p "$HOME/.claude"
+  cp "$SCRIPT_DIR/claude/settings.json" "$HOME/.claude/settings.json"
+  log_success "Seeded ~/.claude/settings.json"
+fi
+
+if claude plugin list 2>/dev/null | grep -q "tmux-agent-sidebar@hiroppy"; then
+  log_skip "tmux-agent-sidebar Claude plugin already installed"
+else
+  log_info "Installing tmux-agent-sidebar Claude plugin..."
+  claude plugin marketplace add "$HOME/.tmux/plugins/tmux-agent-sidebar"
+  claude plugin install tmux-agent-sidebar@hiroppy
+  log_success "Installed tmux-agent-sidebar Claude plugin"
 fi
 
 # GitHub CLI Auth & Extensions

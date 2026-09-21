@@ -76,6 +76,18 @@ else
   log_skip "Claude Code not installed"
 fi
 
+# Git config
+log_section "Removing git config"
+if [ "$(git config --global core.hooksPath)" = "$HOME/.config/git/hooks" ]; then
+  git config --global --unset core.hooksPath
+  git config --global --unset core.excludesFile
+  git config --global --unset pull.rebase
+  git config --global --unset alias.co
+  log_success "Removed git hooks path, global ignore, pull.rebase and aliases"
+else
+  log_skip "Git config not set by this repo"
+fi
+
 # Delta git config
 log_section "Removing delta config"
 if grep -q "delta-themes.gitconfig" "$HOME/.gitconfig" 2>/dev/null; then

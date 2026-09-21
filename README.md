@@ -37,10 +37,32 @@ macOS development environment setup with automated installation and symlinked do
 | claude | Claude Code AI assistant |
 | pipx | Isolated Python CLI installs |
 | keystroke-count | Keystroke tracking (via pipx) |
+| htop | Process viewer (config included) |
+| wget | Downloads |
+| mycli | MySQL client with autocompletion |
 
 ### Apps (Homebrew Casks)
 
-Ghostty, Raycast, Arc, Hack Nerd Font, Fira Code Nerd Font
+Ghostty, Raycast, Arc, Codex, ngrok, Hack Nerd Font, Fira Code Nerd Font
+
+Language runtimes, databases and cloud SDKs are not installed here: each project's own
+setup script owns its Java, Python, pnpm, MySQL and gcloud versions.
+
+### Git
+
+- Global `pre-commit` hook that strips `console.log('[MONKA]', …)` debug lines from staged JS/TS
+- Global ignore file (`.claude/`), `pull.rebase`, `co` alias, delta as pager
+
+### Claude Code
+
+- Global `CLAUDE.md` instructions and status line script (symlinked)
+- Custom skills: `fan-out`, `update-chain`, `emojify` (also on `PATH` as `emojify`)
+- `settings.json` seeded once on first run, then owned by Claude Code
+- `tmux-agent-sidebar` plugin registered from the tmux plugin checkout
+
+Work-specific skills, repo-local `.claude/settings.local.json` files, shell functions with
+internal details and the `~/.claude/projects` memory are deliberately not in this public repo.
+Carry them over by hand.
 
 ## Prerequisites
 

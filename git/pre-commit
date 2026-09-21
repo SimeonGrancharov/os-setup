@@ -1,0 +1,22 @@
+#!/bin/bash
+
+# Global pre-commit hook to strip console.log('[MONKA]', ...) statements from staged JS/TS files
+
+# Get list of staged JS/TS files
+STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.(js|jsx|ts|tsx)$')
+
+if [ -z "$STAGED_FILES" ]; then
+    exit 0
+fi
+
+for FILE in $STAGED_FILES; do
+    if [ -f "$FILE" ]; then
+        # Remove only console.log statements containing [MONKA]
+        sed -i '' '/console\.log.*\[MONKA\]/d' "$FILE"
+
+        # Re-stage the file
+        git add "$FILE"
+    fi
+done
+
+exit 0
