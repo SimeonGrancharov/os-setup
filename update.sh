@@ -146,7 +146,7 @@ fi
 log_section "keystroke-count"
 if command -v keystroke-count &>/dev/null; then
   log_info "Updating keystroke-count..."
-  pip install --upgrade --quiet git+https://github.com/SimeonGrancharov/keystroke_count.git
+  pipx upgrade keystroke-count
   log_success "Updated keystroke-count"
 else
   log_skip "keystroke-count not installed"

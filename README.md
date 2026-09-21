@@ -35,7 +35,8 @@ macOS development environment setup with automated installation and symlinked do
 | rust | Rust toolchain |
 | tree-sitter-cli | Tree-sitter parser (for Neovim) |
 | claude | Claude Code AI assistant |
-| keystroke-count | Keystroke tracking |
+| pipx | Isolated Python CLI installs |
+| keystroke-count | Keystroke tracking (via pipx) |
 
 ### Apps (Homebrew Casks)
 

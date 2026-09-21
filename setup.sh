@@ -208,7 +208,7 @@ if command -v keystroke-count &>/dev/null; then
   log_skip "keystroke-count already installed"
 else
   log_info "Installing keystroke-count..."
-  pip install git+https://github.com/SimeonGrancharov/keystroke_count.git
+  pipx install git+https://github.com/SimeonGrancharov/keystroke_count.git
   log_success "Installed keystroke-count"
 fi
 

@@ -44,7 +44,7 @@ fi
 # Keystroke Count
 log_section "Removing keystroke-count"
 if command -v keystroke-count &>/dev/null; then
-  pip uninstall -y keystroke-count
+  pipx uninstall keystroke-count
   log_success "Removed keystroke-count"
 else
   log_skip "keystroke-count not installed"

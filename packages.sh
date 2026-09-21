@@ -16,6 +16,7 @@ PROGRAMS=(
   "formula|zoxide"
   "formula|eza"
   "formula|rust"
+  "formula|pipx"
   "cask|ghostty|ghostty-config:$HOME/.config/ghostty/config"
   "cask|font-hack-nerd-font"
   "cask|font-fira-code-nerd-font"
