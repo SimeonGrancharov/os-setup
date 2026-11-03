@@ -36,3 +36,6 @@ keybind = ctrl+shift+alt+|=new_split:right
 
 # Auto-attach to tmux session on launch
 command = /bin/sh -c '$HOME/.local/bin/keystroke-count start -q & exec /opt/homebrew/bin/tmux new-session -A -s main'
+
+# Left Option acts as Alt (for tmux M- bindings); right Option still types special chars
+macos-option-as-alt = left
