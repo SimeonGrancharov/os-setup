@@ -220,15 +220,15 @@ open>
 - `??` over `||` for nullish defaults.
 - `import type { X }` at the top level, not inline.
 - No trailing-summary comments, no JSDoc for obvious code.
-- **Don't run app-wide formatters** (`pnpm format` touches 1000s of
+- **Don't run app-wide formatters** (a workspace `format` script touches 1000s of
   files). Only format files you touched.
 
 ## Verify
 
-- `GOMAXPROCS=3 pnpm run -F @cubby/<workspace> tscheck` — no new errors
+- `GOMAXPROCS=3 vp run @cubby/<workspace>#tscheck` — no new errors
   (known pre-existing errors: <list them>). Typecheck ONCE at the end of
-  the work, only for workspaces you touched — never repo-wide (`pnpm -r`).
-- `pnpm exec oxlint <touched files>` — 0 errors.
+  the work, only for workspaces you touched — never repo-wide (`vp run -r`).
+- `vp lint <touched files>` (run from `web/`; also type-checks) — 0 errors.
 
 ## Commit + report
 

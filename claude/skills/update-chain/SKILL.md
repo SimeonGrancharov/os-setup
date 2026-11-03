@@ -201,8 +201,8 @@ introduce new code comments in the resolution.
 
 After each merge that brought in changes (skip no-ops), run the project's
 typecheck and lint, scoped the way the project prescribes (check the project
-CLAUDE.md / package scripts — e.g. in cubby: `pnpm -F @cubby/<workspace> run
-tscheck:compare` and `pnpm -F @cubby/<workspace> lint` for the workspaces the
+CLAUDE.md / package scripts — e.g. in cubby: `vp run @cubby/<workspace>#tscheck`
+and `vp run @cubby/<workspace>#lint` for the workspaces the
 merge touched). If the project defines no such commands, mark checks
 `skipped` in the checkpoint line.
 
