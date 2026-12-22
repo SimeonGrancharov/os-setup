@@ -23,7 +23,6 @@ PROGRAMS=(
   "cask|ghostty|ghostty-config:$HOME/.config/ghostty/config"
   "cask|font-hack-nerd-font"
   "cask|font-fira-code-nerd-font"
-  "cask|arc"
   "cask|ardia-browser/tap/ardia@nightly"
   "cask|codex"
   "cask|ngrok"

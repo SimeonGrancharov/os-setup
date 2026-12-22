@@ -43,7 +43,7 @@ macOS development environment setup with automated installation and symlinked do
 
 ### Apps (Homebrew Casks)
 
-Ghostty, Arc, Ardia (nightly), Codex, ngrok, Hack Nerd Font, Fira Code Nerd Font
+Ghostty, Ardia (nightly), Codex, ngrok, Hack Nerd Font, Fira Code Nerd Font
 
 Language runtimes, databases and cloud SDKs are not installed here: each project's own
 setup script owns its Java, Python, pnpm, MySQL and gcloud versions.
