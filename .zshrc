@@ -41,3 +41,7 @@ source <(fzf --zsh)
 
 # Zoxide (keep last — it wants to be initialized at the end of the file)
 eval "$(zoxide init zsh --cmd cd)"
+
+# --- Cubby dev environment ---
+export PATH="/opt/homebrew/opt/mysql@8.4/bin:$PATH"
+# --- end Cubby dev environment ---
